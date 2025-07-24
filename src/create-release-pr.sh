@@ -52,7 +52,7 @@ do
   echo "$COMBINED_TEXT" | cat -A
   
   # More permissive regex that covers various formats
-  PR_CLOSES=$(echo "$COMBINED_TEXT" | grep -oP '(?i)(?:close\s+|closes\s+|fix\s+|fixes\s+|resolve\s+|resolves\s+)([A-Za-z]+-[0-9]+(?:,\s*[A-Za-z]+-[0-9]+)*)' | grep -oP '[A-Za-z]+-[0-9]+' || true)
+  PR_CLOSES=$(echo "$COMBINED_TEXT" | grep -oP '(?i)(?:close\s+|closes\s+|fix\s+|fixes\s+|resolve\s+|resolves\s+)([A-Za-z0-9]+-[0-9]+(?:,\s*[A-Za-z0-9]+-[0-9]+)*)' | grep -oP '[A-Za-z0-9]+-[0-9]+' || true)
   echo "Closes found in PR #$PR_NUMBER: $PR_CLOSES"
   
   if [ -n "$PR_CLOSES" ]; then
